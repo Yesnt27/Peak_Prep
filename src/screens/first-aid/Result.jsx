@@ -16,6 +16,7 @@ import eyeIris from '../../assets/first-aid/eye-iris.svg'
 import eyePupil from '../../assets/first-aid/eye-pupil.svg'
 import eyeGlint from '../../assets/first-aid/eye-glint.svg'
 import { ActionBar, PracticeTop } from './parts.jsx'
+import Takeaways from './Takeaways.jsx'
 
 /* ---------- 1646:12263  Right or wrong → end of every lesson ---------- */
 
@@ -60,7 +61,8 @@ function LessonSummary({ lesson }) {
         </div>
         <p className="fa-white__copy">{lesson.result.copy}</p>
       </div>
-      {/* Round 22: "Key takeaways" card removed for now; redesign options on branch claude/takeaways-rework. */}
+      {/* Key takeaways redesign options (?v=steps | cards | checklist), see Takeaways.jsx. */}
+      <Takeaways lesson={lesson} />
     </>
   )
 }

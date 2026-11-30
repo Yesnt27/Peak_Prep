@@ -1,0 +1,149 @@
+/* Key takeaways redesign options (branch claude/takeaways-rework). App standards (Round 19):
+   section heading = .fa-section-title, heading → content 20px, cards 12px radius, 23px gutter. */
+.tk {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 17px; /* 15px card gap + 17 = 32px between sections */
+}
+
+/* ---------- A: numbered rows (Legal side "Steps to take") ---------- */
+.tk-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-step.fa-step {
+  color: var(--body-copy-gray);
+}
+
+.tk-step__text {
+  flex: 1 1 0;
+  min-width: 0;
+  font: 500 15px/1.35 var(--font-poppins);
+  letter-spacing: -0.3px;
+}
+
+/* ---------- B: swipe cards (Trail Etiquette 101) ---------- */
+/* The row runs edge to edge (out of the 23px page gutter) so cards slide off the screen. */
+.tk-cards.fa-etiquette {
+  position: static;
+  width: auto;
+  margin: 0 -23px;
+  padding: 0 23px;
+}
+
+.tk-card.fa-etiquette__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 216px;
+  height: auto;
+  min-height: 196px;
+  padding: 18px 16px 20px;
+  color: var(--body-copy-gray);
+}
+
+.tk-card__icon.fa-fire {
+  width: 24px;
+  height: 24px;
+  -webkit-mask-size: 24px 24px;
+  mask-size: 24px 24px;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.tk-card__count {
+  margin-top: 4px;
+  color: #8a8a8a;
+  font: 500 13px/1 var(--font-poppins);
+}
+
+.tk-card__text.fa-etiquette__name {
+  margin-top: -6px;
+  line-height: 1.3;
+}
+
+/* ---------- C: tick-off rows (CheckRow: white → #e7e7e7 → #d4e6b8 + green tick) ---------- */
+.tk-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tk-head__count {
+  color: var(--body-copy-gray);
+  font: 500 16px/1 var(--font-poppins);
+}
+
+.tk-sub {
+  margin-top: -12px;
+  color: #8a8a8a;
+  font: 400 13px/1.4 var(--font-poppins);
+}
+
+.tk-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tk-check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 57px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--body-copy-gray);
+  font: 400 15px/1.35 var(--font-poppins);
+  letter-spacing: -0.3px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tk-check--on {
+  background: #d4e6b8;
+  font-weight: 600;
+}
+
+/* Empty circle until ticked, then the app's green tick. */
+.tk-check__box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #ababab;
+  border-radius: 50%;
+}
+
+.tk-check--on .tk-check__box {
+  border-color: transparent;
+}
+
+.tk-check__box img {
+  width: 22px;
+  height: 22px;
+}
+
+@media (hover: hover) {
+  .tk-check:not(.tk-check--on):hover {
+    background: #e7e7e7;
+  }
+}
+
+@media (hover: none) {
+  .tk-check:not(.tk-check--on):active {
+    background: #e7e7e7;
+  }
+}

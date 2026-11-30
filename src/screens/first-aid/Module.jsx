@@ -29,7 +29,7 @@ const ETIQUETTE = [
 ]
 
 /** Lets a mouse drag the card row sideways (touch already swipes natively). */
-function dragScroll(e) {
+export function dragScroll(e) {
   if (e.pointerType !== 'mouse') return
   const row = e.currentTarget
   const startX = e.clientX
