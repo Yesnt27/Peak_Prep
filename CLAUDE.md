@@ -574,7 +574,12 @@ App-wide patterns (measured on every route at 402px; outliers fixed):
 
 - The Completed hikes search bar filters the cards by hike name as you type (sort still applies to what's left); no match shows "No completed hikes with that name found".
 
-### Round 22 — Key takeaways removed for now (from Kenny, 2026-11-30)
+### Round 38 — Key takeaways removed for now (from Kenny, 2026-11-30)
 
 - The "Key takeaways" card on the lesson results page (Dehydration, Scramble Safety, Snowy Peaks) is removed; "Lesson complete!" stays. Heat Exposure's results are unchanged (it never had the card).
 - The takeaway lines stay in `src/data/firstAid.js` (`result.takeaways`) so a redesign can use them. Redesign options are on branch `claude/takeaways-rework`, not on the working prototype.
+- **Redesign options** (this branch only, `first-aid/Takeaways.jsx` + `Takeaways.css`; pick one with `?v=` on `/first-aid/<lesson>/complete`, e.g. `#/first-aid/dehydration/complete?v=cards`). Each one reuses a pattern the app already has, under a `.fa-section-title` "Key takeaways" heading outside the card:
+  - `?v=steps` (default): **A · Numbered rows**, the Legal side "Steps to take" rows (yellow-1, numbered yellow-2 circle).
+  - `?v=cards`: **B · Swipe cards**, the Trail Etiquette 101 row (white 216px cards, yellow-2 icon circle with the lesson icon, "n of 4"), swipe or mouse-drag (`dragScroll` now exported from `Module.jsx`).
+  - `?v=checklist`: **C · Tick-off checklist**, check rows (white → hover `#e7e7e7` → ticked `#d4e6b8` + green tick) with an "n of 4" count; "Tap each one once you've got it." is new copy (not in Figma). Ticks aren't saved.
+  - Heat Exposure has no takeaway lines, so its results page is unchanged in every option.
