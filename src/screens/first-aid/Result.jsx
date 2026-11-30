@@ -60,7 +60,7 @@ function LessonSummary({ lesson }) {
         </div>
         <p className="fa-white__copy">{lesson.result.copy}</p>
       </div>
-      {/* Round 22: "Key takeaways" card removed for now; redesign options on branch claude/takeaways-rework. */}
+      {/* Round 38: "Key takeaways" card removed for now; redesign options on branch claude/takeaways-rework. */}
     </>
   )
 }
