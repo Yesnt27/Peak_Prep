@@ -44,14 +44,14 @@ export function LessonComplete() {
           <p className="fa-scenario__count">
             {lesson.scenarios.length} of {lesson.scenarios.length} scenarios
           </p>
-          {lesson.slug === 'heat' ? <HeatResult /> : <Takeaways lesson={lesson} />}
+          {lesson.slug === 'heat' ? <HeatResult /> : <LessonSummary lesson={lesson} />}
         </div>
       </div>
     </Screen>
   )
 }
 
-function Takeaways({ lesson }) {
+function LessonSummary({ lesson }) {
   return (
     <>
       <div className="fa-white fa-white--center">
@@ -60,16 +60,7 @@ function Takeaways({ lesson }) {
         </div>
         <p className="fa-white__copy">{lesson.result.copy}</p>
       </div>
-      <div className="fa-white fa-white--center">
-        <div className="fa-white__head">
-          <p>Key takeaways</p>
-        </div>
-        <ul className="fa-takeaways">
-          {lesson.result.takeaways.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </div>
+      {/* Round 22: "Key takeaways" card removed for now; redesign options on branch claude/takeaways-rework. */}
     </>
   )
 }

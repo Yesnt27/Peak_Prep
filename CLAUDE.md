@@ -573,3 +573,8 @@ App-wide patterns (measured on every route at 402px; outliers fixed):
 ### Round 37 — Completed hikes search (from Olivia, 2026-11-24)
 
 - The Completed hikes search bar filters the cards by hike name as you type (sort still applies to what's left); no match shows "No completed hikes with that name found".
+
+### Round 22 — Key takeaways removed for now (from Kenny, 2026-11-30)
+
+- The "Key takeaways" card on the lesson results page (Dehydration, Scramble Safety, Snowy Peaks) is removed; "Lesson complete!" stays. Heat Exposure's results are unchanged (it never had the card).
+- The takeaway lines stay in `src/data/firstAid.js` (`result.takeaways`) so a redesign can use them. Redesign options are on branch `claude/takeaways-rework`, not on the working prototype.
