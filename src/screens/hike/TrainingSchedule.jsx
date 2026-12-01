@@ -65,6 +65,13 @@ export default function TrainingSchedule() {
   const done = doneOn(training.hike, selected, planned, isDemo)
   const month = selected.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
+  // ‹ › step one month (ported from the Nov 19 calendar arrows). The selected day number is
+  // kept, clamped to the new month's length, and the strip shows the week around it.
+  const stepMonth = (by) => {
+    const last = new Date(selected.getFullYear(), selected.getMonth() + by + 1, 0).getDate()
+    setSelected(new Date(selected.getFullYear(), selected.getMonth() + by, Math.min(selected.getDate(), last)))
+  }
+
   const toggle = (id) =>
     setDone(training.hike, selected, done.includes(id) ? done.filter((d) => d !== id) : [...done, id])
 
@@ -77,10 +84,10 @@ export default function TrainingSchedule() {
             <h1 className="ts-title">Daily Training</h1>
             <SectionHeader icon={calendarIcon} title={month}>
               <div className="to-cal__nav">
-                <button type="button" className="to-cal__arrow" aria-label="Previous week" onClick={() => setSelected(addDays(selected, -7))}>
+                <button type="button" className="to-cal__arrow" aria-label="Previous month" onClick={() => stepMonth(-1)}>
                   <img src={chevLeft} alt="" />
                 </button>
-                <button type="button" className="to-cal__arrow" aria-label="Next week" onClick={() => setSelected(addDays(selected, 7))}>
+                <button type="button" className="to-cal__arrow" aria-label="Next month" onClick={() => stepMonth(1)}>
                   <img src={chevRight} alt="" />
                 </button>
               </div>

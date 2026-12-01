@@ -132,6 +132,19 @@
   background: #fff;
 }
 
+/* Round-button hover (#e7e7e7), as the back / share buttons. */
+@media (hover: hover) {
+  .to-cal__arrow:hover {
+    background: #e7e7e7;
+  }
+}
+
+@media (hover: none) {
+  .to-cal__arrow:active {
+    background: #e7e7e7;
+  }
+}
+
 .to-cal__arrow img {
   width: 16px;
   height: 16px;
