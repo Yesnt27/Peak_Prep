@@ -1,16 +1,23 @@
+/* Round 39 (Kenny): the nav bar is shorter and its icons smaller.
+   Pill 66 → 54px tall, buttons + icons scaled to 83% (53 → 44px), box 202 → 172px.
+   The pill keeps its 29px gap from the bottom and its 361px width; each button keeps its
+   centre (107 / 201 / 296px), so the layout only shrinks vertically. */
 .navbar {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 402px;
-  height: 202px;
+  height: 172px;
   pointer-events: none;
   z-index: 10;
 }
 
 .navbar__pill {
   position: absolute;
-  inset: 52.97% 5.09% 14.36% 5.09%;
+  left: 20.5px;
+  right: 20.5px;
+  bottom: 29px;
+  height: 54px;
   border: 1px solid #fff;
   border-radius: 50px;
   background: #f5f5f5;
@@ -20,23 +27,23 @@
 
 .navbar__btn {
   position: absolute;
-  top: 113px;
-  width: 71.603px;
-  height: 53px;
+  bottom: 34px; /* centred in the pill: 29 + (54 − 44) / 2 */
+  width: 59.4px;
+  height: 44px;
+  transform: translateX(-50%);
   pointer-events: auto;
 }
 
 .navbar__btn--home {
-  left: calc(50% - 94.2px);
-  transform: translateX(-50%);
+  left: 106.8px;
 }
 
 .navbar__btn--create {
-  left: 165px;
+  left: 200.8px;
 }
 
 .navbar__btn--profile {
-  left: 260px;
+  left: 295.8px;
 }
 
 .navbar__home-bg {
@@ -55,8 +62,8 @@
 
 .navbar__icon--home {
   inset: 26.42% 31.29% 28.3% 32.4%;
-  width: 26px;
-  height: 24px;
+  width: 21.6px;
+  height: 20px;
 }
 
 .navbar__icon--home.navbar__icon--hover {

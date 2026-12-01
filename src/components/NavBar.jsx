@@ -10,7 +10,7 @@ import ProgressiveBlur from './ProgressiveBlur.jsx'
 import './NavBar.css'
 
 /**
- * Figma "Nav Bar" (402 x 202, pinned to the bottom of a screen).
+ * Figma "Nav Bar" (402 x 202 in Figma, 402 x 172 here since Round 39; pinned to the bottom of a screen).
  * Each button shows its hover variant on hover and navigates on click:
  * Home → Home (Saved), Create → New training, Profile → Profile.
  */

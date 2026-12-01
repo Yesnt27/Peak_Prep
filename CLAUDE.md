@@ -583,3 +583,8 @@ App-wide patterns (measured on every route at 402px; outliers fixed):
   - `?v=cards`: **B · Swipe cards**, the Trail Etiquette 101 row (white 216px cards, yellow-2 icon circle with the lesson icon, "n of 4"), swipe or mouse-drag (`dragScroll` now exported from `Module.jsx`).
   - `?v=checklist`: **C · Tick-off checklist**, check rows (white → hover `#e7e7e7` → ticked `#d4e6b8` + green tick) with an "n of 4" count; "Tap each one once you've got it." is new copy (not in Figma). Ticks aren't saved.
   - Heat Exposure has no takeaway lines, so its results page is unchanged in every option.
+
+### Round 39 — smaller nav bar (from Kenny, 2026-12-01)
+
+- **Nav bar** (`components/NavBar.css`) is shorter and its icons smaller: pill 361 × 66 → 361 × 54 (still 29px from the bottom), buttons 71.6 × 53 → 59.4 × 44 (83%, so the Create / Profile SVGs scale without stretching), Home icon 26 × 24 → 21.6 × 20, box 202 → 172px (the blur shrinks with it). Each button keeps its centre (107 / 201 / 296px).
+- The Hike details and lesson Retry / Next bars still use the old 202px nav-bar box (Round 8), so they are now taller than the nav bar.
